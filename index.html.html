@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수학 II 핵심 문항 통합 해설 프레젠테이션</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX 수식 렌더링 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <!-- Noto Sans KR 폰트 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        /* 수식 폰트 크기 확대 (16:9 대형 화면 및 주변 텍스트와 조화) */
+        .katex {
+            font-size: 1.18em !important;
+        }
+        .katex-display {
+            font-size: 1.2em !important;
+            margin: 0.32em 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+        /* 커스텀 슬라이더 */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 999px;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .step-active {
+            border-left: 4px solid #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+        }
+        .slide-section {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .slide-section.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 정답 선지 하이라이트 */
+        .choice-correct-revealed {
+            background: rgba(250, 204, 21, 0.18) !important;
+            border-color: rgba(250, 204, 21, 0.7) !important;
+            color: #fde047 !important;
+            box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-2 md:p-2.5 lg:p-3 select-none">
+
+    <!-- 상단 통합 슬라이드 내비게이션 바 -->
+    <nav class="max-w-[96vw] xl:max-w-[1760px] w-full mx-auto mb-2 glass-panel rounded-2xl px-4 py-2 shadow-xl flex flex-wrap items-center justify-between gap-2">
+        <button id="prevSlideBtn" onclick="changeSlide(-1)" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed text-slate-100 font-bold text-sm md:text-base transition flex items-center gap-1.5 border border-slate-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            이전
+        </button>
+
+        <!-- 8단계 퀵 탭 -->
+        <div id="slideTabs" class="flex flex-wrap items-center justify-center gap-1.5">
+            <button onclick="goToSlide(0)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">6번 문제</button>
+            <button onclick="goToSlide(1)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">6번 해설</button>
+            <span class="text-slate-600 text-sm mx-0.5">|</span>
+            <button onclick="goToSlide(2)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">13번 문제</button>
+            <button onclick="goToSlide(3)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">13번 해설</button>
+            <span class="text-slate-600 text-sm mx-0.5">|</span>
+            <button onclick="goToSlide(4)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">17번 문제</button>
+            <button onclick="goToSlide(5)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">17번 해설</button>
+            <span class="text-slate-600 text-sm mx-0.5">|</span>
+            <button onclick="goToSlide(6)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">18번 문제</button>
+            <button onclick="goToSlide(7)" class="slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition">18번 해설</button>
+        </div>
+
+        <button id="nextSlideBtn" onclick="changeSlide(1)" class="px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 disabled:cursor-not-allowed text-slate-950 font-bold text-sm md:text-base transition flex items-center gap-1.5 shadow-lg shadow-sky-500/20">
+            다음
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </nav>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 0: 6번 문제 원문 -->
+    <!-- ========================================================================= -->
+    <section id="slide-0" class="slide-section active max-w-[94vw] xl:max-w-[1620px] w-full mx-auto flex-grow flex-col justify-center">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 lg:p-10 shadow-2xl space-y-5 border border-slate-700/80 w-full">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-3.5">
+                <span class="text-2xl md:text-3xl font-black text-sky-400">6번 문제</span>
+                <span class="text-sm md:text-base font-bold text-slate-400 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700">[4.1점]</span>
+            </div>
+
+            <div class="text-xl md:text-2xl text-slate-100 leading-relaxed space-y-5">
+                <p>6. 함수 $f(x) = ax^2 - 2ax + 1$ 이</p>
+                <div class="py-4 px-6 rounded-2xl bg-slate-950/70 border border-slate-800 text-center">
+                    $$\int_{-1}^{3} (1-x)f'(x) - f(x)\,dx = 12$$
+                </div>
+                <p>을 만족시킬 때, 상수 $a$ 의 값은? [4.1점]</p>
+            </div>
+
+            <!-- 선지 -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 pt-2">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">① $-\frac{8}{3}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">② $-2$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">③ $-\frac{5}{3}$</div>
+                <div id="ans-p6" class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200 transition">④ $-\frac{4}{3}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">⑤ $-1$</div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                <button onclick="toggleAnswer('ans-p6', this)" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-base font-bold border border-slate-700 transition">
+                    정답 보기
+                </button>
+                <button onclick="goToSlide(1)" class="px-5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-bold text-base border border-sky-500/40 transition">
+                    6번 해설 보러가기 →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 1: 6번 해설 (컬러 매칭 모션 수식 보드) -->
+    <!-- ========================================================================= -->
+    <section id="slide-1" class="slide-section max-w-[96vw] xl:max-w-[1760px] w-full mx-auto flex-grow flex-col">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-grow">
+            <!-- 좌측: 컬러 매칭 수식 보드 (7칸) -->
+            <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex flex-col flex-grow justify-between relative overflow-hidden">
+                    <div>
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-3 pb-2 border-b border-slate-800">
+                            <span class="text-base md:text-lg font-bold text-slate-200 flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
+                                6번 해설 · 곱의 미분 구조
+                            </span>
+                            <div class="flex items-center gap-2 text-xs md:text-sm font-bold">
+                                <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30">■ $(1-x)$ 계열</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">■ $f(x)$ 계열</span>
+                                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">■ 결합 결과</span>
+                            </div>
+                        </div>
+
+                        <!-- 1. 곱의 미분 역과정 컬러 매칭 -->
+                        <div class="bg-slate-950/90 rounded-2xl p-4 border border-slate-800 space-y-2.5 shadow-inner">
+                            <div class="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-wider">1. 피적분함수의 곱의 미분 구조 분해</div>
+
+                            <div class="grid grid-cols-1 gap-2.5 text-center">
+                                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                    <div class="text-xs text-slate-400 mb-1">주어진 피적분함수</div>
+                                    <div class="text-base md:text-xl font-bold tracking-wide">
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30">$(1-x)$</span>
+                                        <span class="text-slate-400 mx-1">$\cdot$</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">$f'(x)$</span>
+                                        <span class="text-slate-300 mx-1.5">$+$</span>
+                                        <span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30">$(1-x)'$</span>
+                                        <span class="text-slate-400 mx-1">$\cdot$</span>
+                                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">$f(x)$</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-center gap-2 text-xs md:text-sm text-amber-400 font-bold">
+                                    <span>⬇ 곱의 미분법 역과정 $\big\{ u(x)v(x) \big\}' = u(x)v'(x) + u'(x)v(x)$ ⬇</span>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 shadow-lg shadow-amber-500/5">
+                                    <div class="text-lg md:text-2xl font-black text-amber-300">
+                                        $F(x) =$
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-400 border border-rose-500/40 mx-1">$(1-x)$</span>
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mx-1">$f(x)$</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 구간 [-1, 3] 양 끝점 컬러 대입 비교 -->
+                        <div class="mt-3 bg-slate-950/90 rounded-2xl p-4 border border-slate-800 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-wider">2. 정적분 양 끝점 대입 ($a =$ <span id="p6-val-a" class="text-white font-mono">-1.33</span>)</span>
+                                <span class="text-xs md:text-sm text-slate-400">$\int_{-1}^{3} F'(x)dx = F(3) - F(-1)$</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+                                    <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                                        <span class="text-xs md:text-sm font-bold text-slate-300">위끝 $x = 3$ 대입</span>
+                                        <span class="text-xs md:text-sm font-mono text-amber-300 font-bold">$F(3)$</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs md:text-sm">
+                                        <span class="text-rose-400 font-bold">$(1 - 3)$</span>
+                                        <span class="font-mono font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">-2</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs md:text-sm">
+                                        <span class="text-emerald-400 font-bold">$f(3) = 3a + 1$</span>
+                                        <span id="p6-val-f3-raw" class="font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">-3.00</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm pt-1.5 border-t border-slate-800">
+                                        <span class="text-amber-300 font-bold">$F(3) = (-2)f(3)$</span>
+                                        <span id="p6-val-F3" class="font-mono font-black text-amber-300 text-base">6.00</span>
+                                    </div>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+                                    <div class="flex justify-between items-center border-b border-slate-800 pb-1.5">
+                                        <span class="text-xs md:text-sm font-bold text-slate-300">아래끝 $x = -1$ 대입</span>
+                                        <span class="text-xs md:text-sm font-mono text-amber-300 font-bold">$F(-1)$</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs md:text-sm">
+                                        <span class="text-rose-400 font-bold">$(1 - (-1))$</span>
+                                        <span class="font-mono font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">+2</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs md:text-sm">
+                                        <span class="text-emerald-400 font-bold">$f(-1) = 3a + 1$</span>
+                                        <span id="p6-val-fm1-raw" class="font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">-3.00</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm pt-1.5 border-t border-slate-800">
+                                        <span class="text-amber-300 font-bold">$F(-1) = (+2)f(-1)$</span>
+                                        <span id="p6-val-Fm1" class="font-mono font-black text-amber-300 text-base">-6.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                <div class="text-sm font-bold text-slate-200">
+                                    정적분 결과 <span class="text-amber-300">$F(3) - F(-1)$</span> $= -2(\textcolor{#34d399}{f(3)+f(-1)})$
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span id="p6-val-total" class="font-mono text-xl font-black text-amber-300">12.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 컨트롤 바 -->
+                    <div class="mt-3 bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <div class="flex items-center gap-3">
+                            <button id="p6-playBtn" class="px-3.5 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-sky-500/20 text-sm">
+                                <svg id="p6-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"/></svg>
+                                <svg id="p6-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4h3v12H5V4zm7 0h3v12h-3V4z"/></svg>
+                                <span id="p6-playText">자동 탐색</span>
+                            </button>
+                            <div class="flex-grow flex flex-col">
+                                <div class="flex justify-between text-xs text-slate-400 mb-0.5">
+                                    <span>$a = -2.5$</span>
+                                    <span class="text-amber-400 font-bold">$a = -\frac{4}{3}$</span>
+                                    <span>$a = 0.5$</span>
+                                </div>
+                                <input type="range" id="p6-slider" min="-2.5" max="0.5" step="0.01" value="-1.3333" class="w-full">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400 mr-1">주요 $a$ 값 이동:</span>
+                            <button onclick="P6.jumpTo(-2)" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">$a = -2$ (적분값 16)</button>
+                            <button onclick="P6.jumpTo(-4/3)" class="px-2.5 py-1 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold rounded-md border border-amber-500/40 transition">$a = -\frac{4}{3}$ (적분값 12)</button>
+                            <button onclick="P6.jumpTo(0)" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">$a = 0$ (적분값 4)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측: 3단계 명사형 풀이 (5칸) -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex-grow flex flex-col justify-between space-y-2.5">
+                    <div>
+                        <h2 class="text-lg font-bold text-white mb-2.5 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm">✓</span>
+                            곱의 미분 역과정 3단계 풀이
+                        </h2>
+                        <div class="space-y-2.5" id="p6-steps">
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p6-step step-active" onclick="P6.selectStep(1, -4/3)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-sky-400">STEP 1. 피적분함수의 곱의 미분 꼴 변형</span>
+                                    <span class="text-xs text-slate-400">원시함수 발견</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    <span class="text-rose-400 font-bold">$(1-x)$</span> 와 <span class="text-emerald-400 font-bold">$f(x)$</span> 의 곱을 미분.
+                                    $$\Big\{ \textcolor{#f43f5e}{(1-x)}\textcolor{#34d399}{f(x)} \Big\}' = \textcolor{#f43f5e}{(1-x)}\textcolor{#34d399}{f'(x)} - \textcolor{#34d399}{f(x)}$$
+                                    피적분함수가 <span class="text-amber-300 font-bold">$F(x) = (1-x)f(x)$</span> 의 도함수와 일치.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p6-step" onclick="P6.selectStep(2, -4/3)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-emerald-400">STEP 2. 정적분의 기본정리 적용</span>
+                                    <span class="text-xs text-slate-400">위끝·아래끝 대입</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    구간 $[-1, 3]$ 의 양 끝점을 원시함수 <span class="text-amber-300 font-bold">$F(x)$</span> 에 대입.
+                                    $$\Big[ \textcolor{#f43f5e}{(1-x)}\textcolor{#34d399}{f(x)} \Big]_{-1}^{3} = \textcolor{#f43f5e}{(-2)}\textcolor{#34d399}{f(3)} - \textcolor{#f43f5e}{2}\textcolor{#34d399}{f(-1)} = 12$$
+                                    양변을 $-2$ 로 나누어 <span class="text-emerald-400 font-bold">$f(3) + f(-1) = -6$</span> 도출.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 transition cursor-pointer p6-step" onclick="P6.selectStep(3, -4/3)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-amber-300">STEP 3. 함숫값 대입 및 상수 $a$ 계산</span>
+                                    <span class="text-sm font-bold text-amber-400">정답 ④</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-200 leading-snug">
+                                    <span class="text-emerald-400 font-bold">$f(x) = ax^2 - 2ax + 1$</span> 에 $x=3, x=-1$ 대입.<br>
+                                    <span class="text-emerald-400">$f(3) = 3a + 1$</span>, $\quad$ <span class="text-emerald-400">$f(-1) = 3a + 1$</span>
+                                    $$(3a + 1) + (3a + 1) = 6a + 2 = -6 \implies a = \mathbf{-\frac{4}{3}}$$
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs md:text-sm text-slate-400 flex items-start gap-2">
+                        <span class="text-amber-400 text-base leading-none">💡</span>
+                        <div>
+                            <strong class="text-slate-200">핵심 구조 요약:</strong> <span class="text-rose-400 font-bold">$(1-x)$</span> 와 <span class="text-emerald-400 font-bold">$f(x)$</span> 의 직접 전개 대신 곱의 미분 역과정 적용. <span class="text-amber-300 font-bold">양 끝점 함숫값</span>만으로 즉시 계산.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 2: 13번 문제 원문 -->
+    <!-- ========================================================================= -->
+    <section id="slide-2" class="slide-section max-w-[94vw] xl:max-w-[1620px] w-full mx-auto flex-grow flex-col justify-center">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 lg:p-10 shadow-2xl space-y-5 border border-slate-700/80 w-full">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-3.5">
+                <span class="text-2xl md:text-3xl font-black text-sky-400">13번 문제</span>
+                <span class="text-sm md:text-base font-bold text-slate-400 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700">[4.8점]</span>
+            </div>
+
+            <div class="text-xl md:text-2xl text-slate-100 leading-relaxed space-y-5">
+                <p>13. 사차함수 $f(x) = (x+1)(x-3)^3$ 에 대하여 모든 실수 $t$ 에서 연속인 함수 $g(t)$ 가 다음을 만족시킨다.</p>
+                <div class="py-4 px-6 rounded-2xl bg-slate-950/70 border border-slate-800 text-center">
+                    $$f(t) - f(3) = g(t)(t-3)$$
+                </div>
+                <p>이때, $g(t)$ 의 극댓값은? [4.8점]</p>
+            </div>
+
+            <!-- 선지 -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 pt-2">
+                <div id="ans-p13" class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200 transition">① $\frac{2^8}{3^3}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">② $\frac{2^9}{3^3}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">③ $\frac{2^{10}}{3^3}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">④ $\frac{2^9}{3^2}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">⑤ $\frac{2^8}{3}$</div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                <button onclick="toggleAnswer('ans-p13', this)" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-base font-bold border border-slate-700 transition">
+                    정답 보기
+                </button>
+                <button onclick="goToSlide(3)" class="px-5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-bold text-base border border-sky-500/40 transition">
+                    13번 해설 보러가기 →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 3: 13번 해설 (평균변화율 모션 그래프) -->
+    <!-- ========================================================================= -->
+    <section id="slide-3" class="slide-section max-w-[96vw] xl:max-w-[1760px] w-full mx-auto flex-grow flex-col">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-grow">
+            <!-- 좌측: 캔버스 (7칸) -->
+            <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex flex-col flex-grow relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-2 px-1">
+                        <span class="text-base md:text-lg font-bold text-slate-300 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-sky-400 animate-pulse"></span>
+                            13번 해설 · 실시간 평균변화율 모션 그래픽
+                        </span>
+                    </div>
+
+                    <div id="p13-wrapper" class="w-full h-[380px] md:h-[430px] lg:flex-grow relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                        <canvas id="p13-canvas" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-md p-3 rounded-xl border border-slate-700/80 text-sm space-y-1 pointer-events-none shadow-lg">
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">현재 위치 $t$:</span>
+                                <span id="p13-val-t" class="font-mono font-bold text-white text-base">0.00</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-sky-400">평균변화율 $g(t)$:</span>
+                                <span id="p13-val-gt" class="font-mono font-bold text-sky-400 text-base">9.00</span>
+                            </div>
+                            <div class="pt-1 border-t border-slate-800 text-xs text-slate-400">
+                                두 점 $(3,0), (t,f(t))$ 직선의 기울기
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <div class="flex items-center gap-3">
+                            <button id="p13-playBtn" class="px-3.5 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-sky-500/20 text-sm">
+                                <svg id="p13-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"/></svg>
+                                <svg id="p13-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4h3v12H5V4zm7 0h3v12h-3V4z"/></svg>
+                                <span id="p13-playText">모션 재생</span>
+                            </button>
+                            <div class="flex-grow flex flex-col">
+                                <div class="flex justify-between text-xs text-slate-400 mb-0.5">
+                                    <span>$t = -1.5$</span>
+                                    <span class="text-amber-400 font-bold">극대 ($t = \frac{1}{3}$)</span>
+                                    <span>$t = 3.5$</span>
+                                </div>
+                                <input type="range" id="p13-slider" min="-1.5" max="3.5" step="0.01" value="-0.5" class="w-full">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400 mr-1">핵심 지점 이동:</span>
+                            <button onclick="P13.jumpTo(-1)" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">$t = -1$ (근, 기울기 0)</button>
+                            <button onclick="P13.jumpTo(1/3)" class="px-2.5 py-1 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold rounded-md border border-amber-500/40 transition">$t = \frac{1}{3}$ (극댓값)</button>
+                            <button onclick="P13.jumpTo(3)" class="px-2.5 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded-md border border-emerald-500/40 transition">$t = 3$ (접선의 기울기 0)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측: 3단계 명사형 풀이 (5칸) -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex-grow flex flex-col justify-between space-y-2.5">
+                    <div>
+                        <h2 class="text-lg font-bold text-white mb-2.5 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm">✓</span>
+                            단계별 풀이
+                        </h2>
+                        <div class="space-y-2.5">
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p13-step step-active" onclick="P13.selectStep(1, -0.5)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-sky-400">STEP 1. 평균변화율의 기하학적 해석</span>
+                                    <span class="text-xs text-slate-400">직선의 기울기</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    $t \neq 3$ 일 때 주어진 식 정리.
+                                    $$g(t) = \frac{f(t) - f(3)}{t - 3}$$
+                                    곡선 $y=f(x)$ 위의 점 <strong class="text-rose-400">$(t, f(t))$</strong> 와 고정점 <strong class="text-emerald-400">$(3, 0)$</strong> 을 잇는 <strong>직선의 기울기</strong> 의미.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p13-step" onclick="P13.selectStep(2, 3)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-emerald-400">STEP 2. 연속성을 이용한 $g(t)$ 식 완성</span>
+                                    <span class="text-xs text-slate-400">미분계수 $f'(3)$</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    $f(3)=0$ 이므로 $t \neq 3$ 일 때
+                                    $$g(t) = \frac{(t+1)(t-3)^3 - 0}{t-3} = (t+1)(t-3)^2$$
+                                    $g(t)$ 는 연속함수이므로
+                                    $$g(3) = \lim_{t \to 3} g(t) = \lim_{t \to 3} \frac{f(t) - f(3)}{t - 3} = f'(3)$$
+                                    모든 실수 $t$ 에 대해 <strong class="text-sky-300">$g(t) = (t+1)(t-3)^2$</strong> 성립.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 transition cursor-pointer p13-step" onclick="P13.selectStep(3, 1/3)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-amber-300">STEP 3. 극댓값 위치 판별 및 정답 도출</span>
+                                    <span class="text-sm font-bold text-amber-400">정답 ①</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-200 leading-snug">
+                                    $g'(t) = (t-3)(3t-1) = 0$ 에서 $t = \frac{1}{3}$ 극대. 평균변화율 식에 $f(x)$ 대입 후 약분 계산.
+                                    $$\begin{aligned} g\left(\frac{1}{3}\right) &= \frac{f\left(\frac{1}{3}\right) - f(3)}{\frac{1}{3} - 3} = \frac{\left(\frac{1}{3}+1\right)\left(\frac{1}{3}-3\right)^3}{\frac{1}{3}-3} \\ &= \left(\frac{1}{3}+1\right)\left(\frac{1}{3}-3\right)^2 = \frac{4}{3}\times\left(-\frac{8}{3}\right)^2 = \mathbf{\frac{2^8}{3^3}} \end{aligned}$$
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs md:text-sm text-slate-400 flex items-start gap-2">
+                        <span class="text-amber-400 text-base leading-none">💡</span>
+                        <div>
+                            <strong class="text-slate-200">시각적 포인트:</strong> 세로축 확대 표현. 노란색 할선이 가장 가파른 양의 기울기를 갖는 지점이 $t = \frac{1}{3}$ 위치.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 4: 17번 문제 원문 -->
+    <!-- ========================================================================= -->
+    <section id="slide-4" class="slide-section max-w-[94vw] xl:max-w-[1620px] w-full mx-auto flex-grow flex-col justify-center">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 lg:p-10 shadow-2xl space-y-5 border border-slate-700/80 w-full">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-3.5">
+                <span class="text-2xl md:text-3xl font-black text-sky-400">17번 문제</span>
+                <span class="text-sm md:text-base font-bold text-slate-400 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700">[5.2점]</span>
+            </div>
+
+            <div class="text-lg md:text-2xl text-slate-100 leading-relaxed space-y-4">
+                <p>17. 구간 $[0, \infty)$ 에서 정의된 함수 $f(x)$ 가 다음 조건을 만족시킨다.</p>
+                
+                <div class="p-4 md:p-5 rounded-2xl bg-slate-950/75 border-2 border-slate-700 space-y-3 text-lg md:text-2xl">
+                    <div class="flex gap-3">
+                        <span class="font-bold text-sky-400 shrink-0">(가)</span>
+                        <span>$0 \le x \le 2$ 일 때, $f(x) = x + x(x-1)(x-2)$</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="font-bold text-sky-400 shrink-0">(나)</span>
+                        <span>$2n \le x \le 2n+2$ 일 때,<br>$f(x) = x + (x - 2n - 2)(x - 2n - 1)(x - 2n)$ 이다.</span>
+                    </div>
+                </div>
+
+                <p class="leading-relaxed">
+                    $\dfrac{f(k) + f(0)}{2} \times k = \displaystyle\int_{0}^{k} f(x)\,dx$ 를 만족하는 자연수 $k$ 를 작은 수부터 크기순으로 나열할 때, $m$ 번째 수를 $a_m$ 이라 하자. $\displaystyle\int_{a_2}^{a_4} f(x)\,dx$ 의 값은? (단, $m, n$ 은 자연수이다.) [5.2점]
+                </p>
+            </div>
+
+            <!-- 선지 -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 pt-1">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">① $18$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">② $20$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">③ $22$</div>
+                <div id="ans-p17" class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200 transition">④ $24$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">⑤ $26$</div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                <button onclick="toggleAnswer('ans-p17', this)" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-base font-bold border border-slate-700 transition">
+                    정답 보기
+                </button>
+                <button onclick="goToSlide(5)" class="px-5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-bold text-base border border-sky-500/40 transition">
+                    17번 해설 보러가기 →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 5: 17번 해설 (정적분과 삼각형 넓이) -->
+    <!-- ========================================================================= -->
+    <section id="slide-5" class="slide-section max-w-[96vw] xl:max-w-[1760px] w-full mx-auto flex-grow flex-col">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-grow">
+            <!-- 좌측: 캔버스 (7칸) -->
+            <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex flex-col flex-grow relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-2 px-1">
+                        <span class="text-base md:text-lg font-bold text-slate-300 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-sky-400 animate-pulse"></span>
+                            17번 해설 · 정적분 넓이(초록색) vs 삼각형(노란 점선) 비교
+                        </span>
+                    </div>
+
+                    <div id="p17-wrapper" class="w-full h-[380px] md:h-[430px] lg:flex-grow relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                        <canvas id="p17-canvas" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-md p-3 rounded-xl border border-slate-700/80 text-sm space-y-1 pointer-events-none shadow-lg">
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">끝점 위치 $k$:</span>
+                                <span id="p17-val-k" class="font-mono font-bold text-white text-base">4.00</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-emerald-400">정적분 $\int_0^k f(x)dx$:</span>
+                                <span id="p17-val-int" class="font-mono font-bold text-emerald-400 text-base">8.00</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-amber-400">삼각형 $\frac{f(k)+f(0)}{2}k$:</span>
+                                <span id="p17-val-trap" class="font-mono font-bold text-amber-400 text-base">8.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <div class="flex items-center gap-3">
+                            <button id="p17-playBtn" class="px-3.5 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-sky-500/20 text-sm">
+                                <svg id="p17-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"/></svg>
+                                <svg id="p17-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4h3v12H5V4zm7 0h3v12h-3V4z"/></svg>
+                                <span id="p17-playText">모션 재생</span>
+                            </button>
+                            <div class="flex-grow flex flex-col">
+                                <div class="flex justify-between text-xs text-slate-400 mb-0.5">
+                                    <span>$k = 0$</span>
+                                    <span class="text-emerald-400 font-bold">성립: $k = 2, 4, 6, 8$</span>
+                                    <span>$k = 8.5$</span>
+                                </div>
+                                <input type="range" id="p17-slider" min="0.2" max="8.5" step="0.02" value="4" class="w-full">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400 mr-1">수열 $a_m$ 이동:</span>
+                            <button onclick="P17.jumpTo(2)" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">$a_1 = 2$</button>
+                            <button onclick="P17.jumpTo(4)" class="px-2.5 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold rounded-md border border-emerald-500/40 transition">$a_2 = 4$ (적분 시작)</button>
+                            <button onclick="P17.jumpTo(6)" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">$a_3 = 6$</button>
+                            <button onclick="P17.jumpTo(8)" class="px-2.5 py-1 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold rounded-md border border-amber-500/40 transition">$a_4 = 8$ (적분 끝)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측: 3단계 명사형 풀이 (5칸) -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex-grow flex flex-col justify-between space-y-2.5">
+                    <div>
+                        <h2 class="text-lg font-bold text-white mb-2.5 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm">✓</span>
+                            단계별 풀이
+                        </h2>
+                        <div class="space-y-2.5">
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p17-step step-active" onclick="P17.selectStep(1, 2)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-sky-400">STEP 1. 함수 $f(x)$ 의 대칭성 파악</span>
+                                    <span class="text-xs text-slate-400">직선 $y=x$ 기준</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    구간 $[2n, 2n+2]$ 에서 $f(x) - x = (x-2n)(x-2n-1)(x-2n-2)$ 성립.<br>
+                                    각 구간에서 곡선 $y=f(x)$ 가 직선 $y=x$ 와 세 점 $x=2n, 2n+1, 2n+2$ 에서 교차 및 중앙점 $(2n+1, 2n+1)$ <strong>점대칭</strong>.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p17-step" onclick="P17.selectStep(2, 4)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-emerald-400">STEP 2. 조건을 만족하는 자연수 $k$ 도출</span>
+                                    <span class="text-xs text-slate-400">넓이 상쇄 원리</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    좌변 $\frac{f(k)+f(0)}{2}\times k$ 는 $(0,0)$, $(k,0)$, $(k, f(k))$ 를 잇는 <strong>삼각형 넓이</strong>.<br>
+                                    우변 $\int_0^k f(x)dx$ 와 일치하려면 직선 $y=x$ 위아래 넓이 상쇄 필요.<br>
+                                    $k = 2, 4, 6, 8, \dots$ 에서 성립, 일반항 $a_m = 2m$ 도출.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 transition cursor-pointer p17-step" onclick="P17.selectStep(3, 8)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-amber-300">STEP 3. 정적분 $\int_{a_2}^{a_4} f(x)dx$ 계산</span>
+                                    <span class="text-sm font-bold text-amber-400">정답 ④</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-200 leading-snug">
+                                    $a_2 = 4, a_4 = 8$ 구간 $[4, 8]$ 에서 직선 $y=x$ 위아래 넓이 상쇄.<br>
+                                    $$\int_{4}^{8} f(x)dx = \int_{4}^{8} x\,dx = \frac{4 + 8}{2} \times (8 - 4) = \mathbf{24}$$
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs md:text-sm text-slate-400 flex items-start gap-2">
+                        <span class="text-amber-400 text-base leading-none">💡</span>
+                        <div>
+                            <strong class="text-slate-200">시각적 포인트:</strong> <strong class="text-emerald-400">초록색 영역(정적분)</strong>과 <strong class="text-amber-400">노란색 점선(삼각형)</strong> 비교.<br>
+                            $k=2, 4, 6, 8$ 에서 두 영역의 넓이 일치 확인.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 6: 18번 문제 원문 -->
+    <!-- ========================================================================= -->
+    <section id="slide-6" class="slide-section max-w-[94vw] xl:max-w-[1620px] w-full mx-auto flex-grow flex-col justify-center">
+        <div class="glass-panel rounded-3xl p-6 md:p-8 lg:p-10 shadow-2xl space-y-5 border border-slate-700/80 w-full">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-3.5">
+                <span class="text-2xl md:text-3xl font-black text-sky-400">18번 문제</span>
+                <span class="text-sm md:text-base font-bold text-slate-400 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700">[5.3점]</span>
+            </div>
+
+            <div class="text-xl md:text-2xl text-slate-100 leading-relaxed space-y-5">
+                <p>18. 닫힌구간 $[0, 4]$ 에서 정의된 함수</p>
+                <div class="py-4 px-6 rounded-2xl bg-slate-950/70 border border-slate-800 text-center">
+                    $$f(x) = \begin{cases} 4-2x & (0 \le x < 2) \\ (x-2)^2 & (2 \le x \le 4) \end{cases}$$
+                </div>
+                <p>
+                    와 $c \in \left[0, \dfrac{5}{2}\right]$ 인 실수 $c$ 에 대하여 정적분 $\displaystyle\int_{c}^{c+\frac{3}{2}} f(x)\,dx$ 가 최소인 $c$ 를 $m$ 이라 하자. 이때, $m + \displaystyle\int_{m}^{m+\frac{3}{2}} f(x)\,dx$ 의 값은? [5.3점]
+                </p>
+            </div>
+
+            <!-- 선지 -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3.5 pt-2">
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">① $\frac{19}{12}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">② $\frac{7}{4}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">③ $\frac{23}{12}$</div>
+                <div id="ans-p18" class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200 transition">④ $\frac{25}{12}$</div>
+                <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-center text-lg md:text-2xl font-medium text-slate-200">⑤ $\frac{9}{4}$</div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3.5 border-t border-slate-800">
+                <button onclick="toggleAnswer('ans-p18', this)" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-base font-bold border border-slate-700 transition">
+                    정답 보기
+                </button>
+                <button onclick="goToSlide(7)" class="px-5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-bold text-base border border-sky-500/40 transition">
+                    18번 해설 보러가기 →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SLIDE 7: 18번 해설 (정적분의 최솟값) -->
+    <!-- ========================================================================= -->
+    <section id="slide-7" class="slide-section max-w-[96vw] xl:max-w-[1760px] w-full mx-auto flex-grow flex-col">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-grow">
+            <!-- 좌측: 캔버스 (7칸) -->
+            <div class="lg:col-span-7 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex flex-col flex-grow relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-2 px-1">
+                        <span class="text-base md:text-lg font-bold text-slate-300 flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-sky-400 animate-pulse"></span>
+                            18번 해설
+                        </span>
+                    </div>
+
+                    <div id="p18-wrapper" class="w-full h-[380px] md:h-[430px] lg:flex-grow relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+                        <canvas id="p18-canvas" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-3 bg-slate-900/85 backdrop-blur-md p-3 rounded-xl border border-slate-700/80 text-sm space-y-1 pointer-events-none shadow-lg">
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-slate-400">적분 구간 $[c, c+1.5]$:</span>
+                                <span id="p18-val-range" class="font-mono font-bold text-white text-base">[1.50, 3.00]</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="text-sky-400">넓이 $S(c)$:</span>
+                                <span id="p18-val-area" class="font-mono font-bold text-sky-400 text-base">0.583</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-4 pt-1 border-t border-slate-800">
+                                <span class="text-rose-400">$f(c)$ vs $f(c+1.5)$:</span>
+                                <span id="p18-val-ends" class="font-mono text-slate-300">1.00 vs 1.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2">
+                        <div class="flex items-center gap-3">
+                            <button id="p18-playBtn" class="px-3.5 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold rounded-lg transition flex items-center gap-1.5 shrink-0 shadow-lg shadow-sky-500/20 text-sm">
+                                <svg id="p18-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4l12 6-12 6z"/></svg>
+                                <svg id="p18-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M5 4h3v12H5V4zm7 0h3v12h-3V4z"/></svg>
+                                <span id="p18-playText">모션 재생</span>
+                            </button>
+                            <div class="flex-grow flex flex-col">
+                                <div class="flex justify-between text-xs text-slate-400 mb-0.5">
+                                    <span>$c = 0$</span>
+                                    <span class="text-amber-400 font-bold">최소 ($c = \frac{3}{2}$)</span>
+                                    <span>$c = \frac{5}{2}$</span>
+                                </div>
+                                <input type="range" id="p18-slider" min="0" max="2.5" step="0.01" value="1.5" class="w-full">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-slate-800/80">
+                            <span class="text-xs text-slate-400 mr-1">핵심 지점 이동:</span>
+                            <button onclick="P18.jumpTo(0)" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">$c = 0$ (구간 시작)</button>
+                            <button onclick="P18.jumpTo(1.5)" class="px-2.5 py-1 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold rounded-md border border-amber-500/40 transition">$c = \frac{3}{2}$ (넓이 최소)</button>
+                            <button onclick="P18.jumpTo(2.5)" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">$c = \frac{5}{2}$ (구간 끝)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 우측: 3단계 명사형 풀이 (5칸) -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+                <div class="glass-panel rounded-2xl p-4 shadow-xl flex-grow flex flex-col justify-between space-y-2.5">
+                    <div>
+                        <h2 class="text-lg font-bold text-white mb-2.5 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center text-sm">✓</span>
+                            단계별 풀이
+                        </h2>
+                        <div class="space-y-2.5">
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p18-step step-active" onclick="P18.selectStep(1, 0.5)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-sky-400">STEP 1. 넓이 변화 관찰</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    그래프 아래와 $x$축 위쪽 넓이의 변화양상 관찰.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 transition cursor-pointer hover:border-slate-700 p18-step" onclick="P18.selectStep(2, 1.5)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-emerald-400">STEP 2. 최솟값을 갖는 $m$ 결정</span>
+                                    <span class="text-xs text-slate-400">$x=2$ 기준 대입</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-300 leading-snug">
+                                    $x=2$ 기준 감소 후 증가하므로 $c < 2 < c + \frac{3}{2}$ 범위($\frac{1}{2} < c < 2$)에서 최소 발생.
+                                    $$4 - 2c = \left(c + \frac{3}{2} - 2\right)^2 = \left(c - \frac{1}{2}\right)^2$$
+                                    방정식 $4c^2 + 4c - 15 = (2c-3)(2c+5) = 0$ 및 $c > 0$ 조건으로 $m = \frac{3}{2}$ 결정.
+                                </p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 transition cursor-pointer p18-step" onclick="P18.selectStep(3, 1.5)">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-bold text-amber-300">STEP 3. 정적분 최솟값 및 정답 계산</span>
+                                    <span class="text-sm font-bold text-amber-400">정답 ④</span>
+                                </div>
+                                <p class="text-sm md:text-base text-slate-200 leading-snug">
+                                    $m = \frac{3}{2}$ 일 때 적분 구간 $[\frac{3}{2}, 3]$ 설정.
+                                    $$\begin{aligned} \int_{\frac{3}{2}}^{3} f(x)dx &= \int_{\frac{3}{2}}^{2} (4-2x)dx + \int_{2}^{3} (x-2)^2 dx \\ &= \frac{1}{4} + \frac{1}{3} = \frac{7}{12} \end{aligned}$$
+                                    $$m + \int_m^{m+\frac{3}{2}} f(x)dx = \frac{3}{2} + \frac{7}{12} = \mathbf{\frac{25}{12}}$$
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs md:text-sm text-slate-400 flex items-start gap-2">
+                        <span class="text-amber-400 text-base leading-none">💡</span>
+                        <div>
+                            <strong class="text-slate-200">시각적 포인트:</strong> 구간 이동 시 양 끝점 높이 $f(c)$ 와 $f(c+1.5)$ 를 잇는 보조선이 <strong>수평($y=1$)</strong>이 되는 순간 넓이 최소.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // =========================================================================
+        // 전역 슬라이드 제어
+        // =========================================================================
+        const TOTAL_SLIDES = 8;
+        let currentSlide = 0;
+
+        function goToSlide(index) {
+            if (index < 0 || index >= TOTAL_SLIDES) return;
+            currentSlide = index;
+
+            // 슬라이드 표시 전환
+            for (let i = 0; i < TOTAL_SLIDES; i++) {
+                const sec = document.getElementById(`slide-${i}`);
+                sec.classList.toggle('active', i === currentSlide);
+            }
+
+            // 탭 스타일 업데이트
+            const tabs = document.querySelectorAll('.slide-tab');
+            tabs.forEach((tab, idx) => {
+                if (idx === currentSlide) {
+                    tab.className = 'slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20';
+                } else {
+                    tab.className = 'slide-tab px-3.5 py-1.5 rounded-lg text-sm font-bold transition bg-slate-800/80 text-slate-300 hover:bg-slate-700';
+                }
+            });
+
+            // 이전/다음 버튼 활성 상태
+            document.getElementById('prevSlideBtn').disabled = (currentSlide === 0);
+            document.getElementById('nextSlideBtn').disabled = (currentSlide === TOTAL_SLIDES - 1);
+
+            // 캔버스가 있는 해설 슬라이드 진입 시 즉시 리사이즈 및 재그리기
+            requestAnimationFrame(() => {
+                if (currentSlide === 3) P13.resize();
+                if (currentSlide === 5) P17.resize();
+                if (currentSlide === 7) P18.resize();
+            });
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        // 문제 원문 정답 토글
+        function toggleAnswer(choiceId, btn) {
+            const el = document.getElementById(choiceId);
+            const revealed = el.classList.toggle('choice-correct-revealed');
+            btn.textContent = revealed ? '정답 숨기기' : '정답 보기';
+        }
+
+        // 키보드 좌/우 화살표 지원
+        window.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight') changeSlide(1);
+            else if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        // 공통 버튼 스타일 토글 헬퍼
+        function setPlayButtonUI(isPlaying, btn, textEl, playIcon, pauseIcon, defaultText) {
+            if (isPlaying) {
+                textEl.textContent = '일시 정지';
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                btn.classList.replace('bg-sky-500', 'bg-slate-700');
+                btn.classList.replace('text-slate-950', 'text-white');
+            } else {
+                textEl.textContent = defaultText;
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                btn.classList.replace('bg-slate-700', 'bg-sky-500');
+                btn.classList.replace('text-white', 'text-slate-950');
+            }
+        }
+
+        // =========================================================================
+        // 모듈 1: 6번 해설 (속도 0.7배 적용)
+        // =========================================================================
+        const P6 = (() => {
+            const playBtn = document.getElementById('p6-playBtn');
+            const playText = document.getElementById('p6-playText');
+            const iconPlay = document.getElementById('p6-icon-play');
+            const iconPause = document.getElementById('p6-icon-pause');
+            const slider = document.getElementById('p6-slider');
+
+            const valA = document.getElementById('p6-val-a');
+            const valF3Raw = document.getElementById('p6-val-f3-raw');
+            const valFm1Raw = document.getElementById('p6-val-fm1-raw');
+            const valF3 = document.getElementById('p6-val-F3');
+            const valFm1 = document.getElementById('p6-val-Fm1');
+            const valTotal = document.getElementById('p6-val-total');
+
+            const f = (x, a) => a * x * x - 2 * a * x + 1;
+            const F = (x, a) => (1 - x) * f(x, a);
+
+            let currentA = -4 / 3;
+            let isPlaying = false;
+            let direction = 1;
+
+            function updateDisplay() {
+                const f3 = f(3, currentA);
+                const fm1 = f(-1, currentA);
+                const F3 = F(3, currentA);
+                const Fm1 = F(-1, currentA);
+                const total = F3 - Fm1;
+
+                valA.textContent = currentA.toFixed(2);
+                valF3Raw.textContent = f3.toFixed(2);
+                valFm1Raw.textContent = fm1.toFixed(2);
+                valF3.textContent = F3.toFixed(2);
+                valFm1.textContent = Fm1.toFixed(2);
+                valTotal.textContent = total.toFixed(2);
+            }
+
+            function tick() {
+                if (currentSlide === 1 && isPlaying) {
+                    const dist = Math.abs(currentA - (-4 / 3));
+                    const speed = (dist < 0.15 ? 0.004 : 0.012) * 0.7;
+                    currentA += speed * direction;
+                    if (currentA >= 0.45) { currentA = 0.45; direction = -1; }
+                    else if (currentA <= -2.45) { currentA = -2.45; direction = 1; }
+                    slider.value = currentA;
+                    updateDisplay();
+                }
+            }
+
+            playBtn.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '자동 탐색');
+            });
+
+            slider.addEventListener('input', (e) => {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '자동 탐색');
+                currentA = parseFloat(e.target.value);
+                updateDisplay();
+            });
+
+            function jumpTo(targetA) {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '자동 탐색');
+                const startA = currentA;
+                const duration = 450;
+                const startTime = performance.now();
+                function step(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const ease = 1 - Math.pow(1 - progress, 3);
+                    currentA = startA + (targetA - startA) * ease;
+                    slider.value = currentA;
+                    updateDisplay();
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            }
+
+            function selectStep(stepNum, targetA) {
+                document.querySelectorAll('.p6-step').forEach((card, idx) => {
+                    card.classList.toggle('step-active', idx === stepNum - 1);
+                });
+                jumpTo(targetA);
+            }
+
+            updateDisplay();
+            return { tick, jumpTo, selectStep };
+        })();
+
+        // =========================================================================
+        // 모듈 2: 13번 해설 (속도 0.7배 적용)
+        // =========================================================================
+        const P13 = (() => {
+            const canvas = document.getElementById('p13-canvas');
+            const ctx = canvas.getContext('2d');
+            const wrapper = document.getElementById('p13-wrapper');
+            const playBtn = document.getElementById('p13-playBtn');
+            const playText = document.getElementById('p13-playText');
+            const iconPlay = document.getElementById('p13-icon-play');
+            const iconPause = document.getElementById('p13-icon-pause');
+            const slider = document.getElementById('p13-slider');
+            const valT = document.getElementById('p13-val-t');
+            const valGt = document.getElementById('p13-val-gt');
+
+            const f = (x) => (x + 1) * Math.pow(x - 3, 3);
+            const g = (t) => (t + 1) * Math.pow(t - 3, 2);
+
+            const xMin = -1.8, xMax = 3.8;
+            let currentT = -0.5;
+            let isPlaying = true;
+            let direction = 1;
+            let particles = [];
+
+            function resize() {
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.width === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                draw();
+            }
+
+            const toScreenX = (x, w) => ((x - xMin) / (xMax - xMin)) * w;
+            const toScreenY = (y, h) => {
+                const yMin = -30, yMax = 8, pad = 32;
+                return pad + (h - pad * 2) - ((y - yMin) / (yMax - yMin)) * (h - pad * 2);
+            };
+
+            function spawnParticles(x, y) {
+                if (particles.length > 35) return;
+                for (let i = 0; i < 2; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 0.5 + Math.random() * 1.5;
+                    particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, size: 2 + Math.random() * 2.5, alpha: 1 });
+                }
+            }
+
+            function draw() {
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.width === 0) return;
+                const width = rect.width, height = rect.height;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(0, 0, width, height);
+
+                const screenTX = toScreenX(currentT, width);
+                ctx.save();
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+                ctx.setLineDash([7, 6]);
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(screenTX, 0); ctx.lineTo(screenTX, height);
+                ctx.stroke();
+                ctx.restore();
+
+                [ { x: -1, color: 'rgba(148, 163, 184, 0.3)' },
+                  { x: 1/3, color: 'rgba(251, 191, 36, 0.35)' },
+                  { x: 3, color: 'rgba(52, 211, 153, 0.3)' } ].forEach(pt => {
+                    const sx = toScreenX(pt.x, width);
+                    ctx.strokeStyle = pt.color;
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(sx, 0); ctx.lineTo(sx, height);
+                    ctx.stroke();
+                });
+
+                const zeroY = toScreenY(0, height);
+                const zeroX = toScreenX(0, width);
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(0, zeroY); ctx.lineTo(width, zeroY);
+                ctx.moveTo(zeroX, 0); ctx.lineTo(zeroX, height);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 16px monospace';
+                ctx.fillText('-1', toScreenX(-1, width) - 22, zeroY + 22);
+                ctx.fillStyle = '#fbbf24';
+                ctx.fillText('1/3 (극대)', toScreenX(1/3, width) - 34, zeroY + 22);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 15px "Noto Sans KR"';
+                ctx.fillText('사차함수 y = f(x) = (x+1)(x-3)³ (세로축 확대)', 16, height - 16);
+
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                for (let px = 0; px <= width; px += 2) {
+                    const x = xMin + (px / width) * (xMax - xMin);
+                    const py = toScreenY(f(x), height);
+                    if (px === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                const maxX = toScreenX(1/3, width);
+                const maxFY = toScreenY(f(1/3), height);
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+                ctx.beginPath();
+                ctx.arc(maxX, maxFY, 11, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 15px "Noto Sans KR"';
+                ctx.fillText('최대 기울기 지점 (t = 1/3)', maxX - 185, maxFY + 5);
+
+                const fixedX = toScreenX(3, width), fixedY = toScreenY(0, height);
+                const movingX = screenTX, movingY = toScreenY(f(currentT), height);
+
+                const slope = g(currentT);
+                const isNearMax = Math.abs(currentT - 1/3) < 0.04;
+
+                ctx.save();
+                ctx.strokeStyle = isNearMax ? '#fbbf24' : '#38bdf8';
+                ctx.lineWidth = isNearMax ? 6 : 4.5;
+                ctx.beginPath();
+                ctx.moveTo(toScreenX(xMin, width), toScreenY(slope * (xMin - 3), height));
+                ctx.lineTo(toScreenX(xMax, width), toScreenY(slope * (xMax - 3), height));
+                ctx.stroke();
+                ctx.restore();
+
+                if (Math.abs(currentT - 3) > 0.1) {
+                    ctx.save();
+                    ctx.strokeStyle = isNearMax ? 'rgba(251, 191, 36, 0.55)' : 'rgba(56, 189, 248, 0.45)';
+                    ctx.setLineDash([6, 5]);
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.moveTo(movingX, movingY);
+                    ctx.lineTo(fixedX, movingY);
+                    ctx.lineTo(fixedX, fixedY);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = isNearMax ? '#fbbf24' : '#38bdf8';
+                ctx.font = 'bold 17px monospace';
+                ctx.fillText(`기울기 g(t) = ${slope.toFixed(2)}`, (fixedX + movingX) / 2 - 75, (fixedY + movingY) / 2 - 18);
+
+                ctx.fillStyle = '#10b981';
+                ctx.beginPath();
+                ctx.arc(fixedX, fixedY, 8.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#a7f3d0';
+                ctx.font = 'bold 16px sans-serif';
+                ctx.fillText('(3, 0)', fixedX + 10, fixedY - 10);
+
+                ctx.fillStyle = '#f43f5e';
+                ctx.beginPath();
+                ctx.arc(movingX, movingY, 9.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                if (isNearMax) spawnParticles(maxX, maxFY);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx; p.y += p.vy; p.alpha -= 0.03;
+                    if (p.alpha <= 0) particles.splice(i, 1);
+                    else {
+                        ctx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                valT.textContent = currentT.toFixed(2);
+                valGt.textContent = slope.toFixed(2);
+            }
+
+            function tick() {
+                if (currentSlide !== 3) return;
+                if (isPlaying) {
+                    const distToMax = Math.abs(currentT - 1/3);
+                    const speed = (distToMax < 0.25 ? 0.004 : 0.012) * 0.7;
+                    currentT += speed * direction;
+                    if (currentT >= 3.4) { currentT = 3.4; direction = -1; }
+                    else if (currentT <= -1.4) { currentT = -1.4; direction = 1; }
+                    slider.value = currentT;
+                }
+                draw();
+            }
+
+            playBtn.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+            });
+
+            slider.addEventListener('input', (e) => {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+                currentT = parseFloat(e.target.value);
+                draw();
+            });
+
+            function jumpTo(targetT) {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+                const startT = currentT;
+                const duration = 450;
+                const startTime = performance.now();
+                function step(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const ease = 1 - Math.pow(1 - progress, 3);
+                    currentT = startT + (targetT - startT) * ease;
+                    slider.value = currentT;
+                    draw();
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            }
+
+            function selectStep(stepNum, targetT) {
+                document.querySelectorAll('.p13-step').forEach((card, idx) => {
+                    card.classList.toggle('step-active', idx === stepNum - 1);
+                });
+                jumpTo(targetT);
+            }
+
+            setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+            return { resize, tick, jumpTo, selectStep };
+        })();
+
+        // =========================================================================
+        // 모듈 3: 17번 해설 (속도 0.7배 적용)
+        // =========================================================================
+        const P17 = (() => {
+            const canvas = document.getElementById('p17-canvas');
+            const ctx = canvas.getContext('2d');
+            const wrapper = document.getElementById('p17-wrapper');
+            const playBtn = document.getElementById('p17-playBtn');
+            const playText = document.getElementById('p17-playText');
+            const iconPlay = document.getElementById('p17-icon-play');
+            const iconPause = document.getElementById('p17-icon-pause');
+            const slider = document.getElementById('p17-slider');
+            const valK = document.getElementById('p17-val-k');
+            const valInt = document.getElementById('p17-val-int');
+            const valTrap = document.getElementById('p17-val-trap');
+
+            function f(x) {
+                if (x < 0) return 0;
+                const base = 2 * Math.floor(x / 2);
+                return x + (x - base) * (x - base - 1) * (x - base - 2);
+            }
+            function F(x) {
+                if (x <= 0) return 0;
+                const u = x - 2 * Math.floor(x / 2);
+                return (x * x) / 2 + Math.pow(u, 4) / 4 - Math.pow(u, 3) + Math.pow(u, 2);
+            }
+
+            const xMin = -0.5, xMax = 9.0, yMin = -0.8, yMax = 9.5;
+            let currentK = 4.0;
+            let isPlaying = true;
+            let direction = 1;
+
+            function resize() {
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.width === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                draw();
+            }
+
+            const toScreenX = (x, w) => ((x - xMin) / (xMax - xMin)) * w;
+            const toScreenY = (y, h) => {
+                const pad = 28;
+                return pad + (h - pad * 2) - ((y - yMin) / (yMax - yMin)) * (h - pad * 2);
+            };
+
+            function draw() {
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.width === 0) return;
+                const width = rect.width, height = rect.height;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(0, 0, width, height);
+
+                const zeroX = toScreenX(0, width);
+                const zeroY = toScreenY(0, height);
+
+                [2, 4, 6, 8].forEach(val => {
+                    const sx = toScreenX(val, width);
+                    ctx.strokeStyle = (val === 4 || val === 8) ? 'rgba(251, 191, 36, 0.35)' : 'rgba(148, 163, 184, 0.22)';
+                    ctx.lineWidth = 1.8;
+                    ctx.setLineDash([6, 6]);
+                    ctx.beginPath();
+                    ctx.moveTo(sx, 0); ctx.lineTo(sx, height);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = (val === 4 || val === 8) ? '#fbbf24' : '#94a3b8';
+                    ctx.font = 'bold 16px monospace';
+                    ctx.fillText(val.toString(), sx - 5, zeroY + 22);
+                });
+
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(0, zeroY); ctx.lineTo(width, zeroY);
+                ctx.moveTo(zeroX, 0); ctx.lineTo(zeroX, height);
+                ctx.stroke();
+
+                const x4 = toScreenX(4, width), x8 = toScreenX(8, width);
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.06)';
+                ctx.fillRect(x4, 0, x8 - x4, height);
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
+                ctx.font = 'bold 15px "Noto Sans KR"';
+                ctx.fillText('구간 [a₂=4, a₄=8] 넓이 = 24', (x4 + x8) / 2 - 95, 28);
+
+                const kScreenX = toScreenX(currentK, width);
+                const fkScreenY = toScreenY(f(currentK), height);
+
+                // 정적분 영역: x축, f(x), x=k 둘러싸인 부분 (초록색 반투명 + 초록색 테두리)
+                ctx.save();
+                ctx.fillStyle = 'rgba(16, 185, 129, 0.24)';
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(zeroX, zeroY);
+                const steps = 150;
+                for (let i = 0; i <= steps; i++) {
+                    const x = (currentK * i) / steps;
+                    ctx.lineTo(toScreenX(x, width), toScreenY(f(x), height));
+                }
+                ctx.lineTo(kScreenX, zeroY);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+
+                // 기준 직선 y = x
+                ctx.save();
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+                ctx.setLineDash([8, 7]);
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                ctx.moveTo(zeroX, zeroY);
+                ctx.lineTo(toScreenX(8.6, width), toScreenY(8.6, height));
+                ctx.stroke();
+                ctx.restore();
+
+                // 삼각형 영역 (노란 점선 / 넓이 일치 시 노란 실선)
+                const integralVal = F(currentK);
+                const trapVal = ((f(currentK) + f(0)) / 2) * currentK;
+                const isMatched = Math.abs(integralVal - trapVal) < 0.08 && currentK > 1;
+
+                ctx.save();
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = isMatched ? 4.5 : 3.5;
+                ctx.setLineDash(isMatched ? [] : [7, 5]);
+                ctx.beginPath();
+                ctx.moveTo(zeroX, zeroY);
+                ctx.lineTo(kScreenX, zeroY);
+                ctx.lineTo(kScreenX, fkScreenY);
+                ctx.closePath();
+                ctx.stroke();
+                ctx.restore();
+
+                // 함수 f(x) 곡선
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                for (let px = zeroX; px <= width; px += 2) {
+                    const x = xMin + (px / width) * (xMax - xMin);
+                    if (x < 0) continue;
+                    const py = toScreenY(f(x), height);
+                    if (px <= zeroX + 2) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                ctx.fillStyle = isMatched ? '#10b981' : '#f43f5e';
+                ctx.beginPath();
+                ctx.arc(kScreenX, fkScreenY, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                valK.textContent = currentK.toFixed(2);
+                valInt.textContent = integralVal.toFixed(2);
+                valTrap.textContent = trapVal.toFixed(2);
+            }
+
+            function tick() {
+                if (currentSlide !== 5) return;
+                if (isPlaying) {
+                    const nearestEven = Math.round(currentK / 2) * 2;
+                    const dist = Math.abs(currentK - nearestEven);
+                    const speed = ((dist < 0.15 && nearestEven >= 2) ? 0.006 : 0.025) * 0.7;
+                    currentK += speed * direction;
+                    if (currentK >= 8.4) { currentK = 8.4; direction = -1; }
+                    else if (currentK <= 0.3) { currentK = 0.3; direction = 1; }
+                    slider.value = currentK;
+                }
+                draw();
+            }
+
+            playBtn.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+            });
+
+            slider.addEventListener('input', (e) => {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+                currentK = parseFloat(e.target.value);
+                draw();
+            });
+
+            function jumpTo(targetK) {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+                const startK = currentK;
+                const duration = 450;
+                const startTime = performance.now();
+                function step(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const ease = 1 - Math.pow(1 - progress, 3);
+                    currentK = startK + (targetK - startK) * ease;
+                    slider.value = currentK;
+                    draw();
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            }
+
+            function selectStep(stepNum, targetK) {
+                document.querySelectorAll('.p17-step').forEach((card, idx) => {
+                    card.classList.toggle('step-active', idx === stepNum - 1);
+                });
+                jumpTo(targetK);
+            }
+
+            setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+            return { resize, tick, jumpTo, selectStep };
+        })();
+
+        // =========================================================================
+        // 모듈 4: 18번 해설 (속도 0.7배 적용)
+        // =========================================================================
+        const P18 = (() => {
+            const canvas = document.getElementById('p18-canvas');
+            const ctx = canvas.getContext('2d');
+            const wrapper = document.getElementById('p18-wrapper');
+            const playBtn = document.getElementById('p18-playBtn');
+            const playText = document.getElementById('p18-playText');
+            const iconPlay = document.getElementById('p18-icon-play');
+            const iconPause = document.getElementById('p18-icon-pause');
+            const slider = document.getElementById('p18-slider');
+            const valRange = document.getElementById('p18-val-range');
+            const valArea = document.getElementById('p18-val-area');
+            const valEnds = document.getElementById('p18-val-ends');
+
+            const f = (x) => (x < 2 ? 4 - 2 * x : Math.pow(x - 2, 2));
+            const F = (x) => (x <= 2 ? 4 * x - x * x : 4 + Math.pow(x - 2, 3) / 3);
+
+            const xMin = -0.4, xMax = 4.4, yMin = -0.6, yMax = 4.6;
+            let currentC = 1.5;
+            let isPlaying = true;
+            let direction = 1;
+
+            function resize() {
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.width === 0) return;
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                draw();
+            }
+
+            const toScreenX = (x, w) => ((x - xMin) / (xMax - xMin)) * w;
+            const toScreenY = (y, h) => {
+                const pad = 32;
+                return pad + (h - pad * 2) - ((y - yMin) / (yMax - yMin)) * (h - pad * 2);
+            };
+
+            function draw() {
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.width === 0) return;
+                const width = rect.width, height = rect.height;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#090d16';
+                ctx.fillRect(0, 0, width, height);
+
+                const zeroX = toScreenX(0, width);
+                const zeroY = toScreenY(0, height);
+
+                [1.5, 2, 3, 4].forEach(val => {
+                    const sx = toScreenX(val, width);
+                    ctx.strokeStyle = val === 2 ? 'rgba(148, 163, 184, 0.4)' : 'rgba(148, 163, 184, 0.22)';
+                    ctx.lineWidth = 1.8;
+                    ctx.setLineDash([6, 6]);
+                    ctx.beginPath();
+                    ctx.moveTo(sx, 0); ctx.lineTo(sx, height);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = (val === 1.5 || val === 3) ? '#fbbf24' : '#94a3b8';
+                    ctx.font = 'bold 16px monospace';
+                    ctx.fillText(val.toString(), sx - 10, zeroY + 22);
+                });
+
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(0, zeroY); ctx.lineTo(width, zeroY);
+                ctx.moveTo(zeroX, 0); ctx.lineTo(zeroX, height);
+                ctx.stroke();
+
+                const cStart = currentC, cEnd = currentC + 1.5;
+                const areaVal = F(cEnd) - F(cStart);
+                const isAtMin = Math.abs(currentC - 1.5) < 0.03;
+
+                ctx.fillStyle = isAtMin ? 'rgba(251, 191, 36, 0.28)' : 'rgba(56, 189, 248, 0.25)';
+                ctx.beginPath();
+                ctx.moveTo(toScreenX(cStart, width), zeroY);
+                for (let i = 0; i <= 100; i++) {
+                    const x = cStart + (1.5 * i) / 100;
+                    ctx.lineTo(toScreenX(x, width), toScreenY(f(x), height));
+                }
+                ctx.lineTo(toScreenX(cEnd, width), zeroY);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 5.5;
+                ctx.beginPath();
+                for (let i = 0; i <= 200; i++) {
+                    const x = (4.0 * i) / 200;
+                    const px = toScreenX(x, width), py = toScreenY(f(x), height);
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+
+                const x1 = toScreenX(cStart, width), y1 = toScreenY(f(cStart), height);
+                const x2 = toScreenX(cEnd, width), y2 = toScreenY(f(cEnd), height);
+
+                ctx.strokeStyle = isAtMin ? '#fbbf24' : '#94a3b8';
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                ctx.moveTo(x1, zeroY); ctx.lineTo(x1, y1);
+                ctx.moveTo(x2, zeroY); ctx.lineTo(x2, y2);
+                ctx.stroke();
+
+                ctx.save();
+                ctx.strokeStyle = isAtMin ? '#fbbf24' : '#f43f5e';
+                ctx.lineWidth = isAtMin ? 4.5 : 3.5;
+                ctx.setLineDash([8, 6]);
+                ctx.beginPath();
+                ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+                ctx.stroke();
+                ctx.restore();
+
+                [ {x: x1, y: y1, label: `f(c)=${f(cStart).toFixed(2)}`},
+                  {x: x2, y: y2, label: `f(c+1.5)=${f(cEnd).toFixed(2)}`} ].forEach((pt, idx) => {
+                    ctx.fillStyle = isAtMin ? '#fbbf24' : '#f43f5e';
+                    ctx.beginPath();
+                    ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                    ctx.fillStyle = isAtMin ? '#fde68a' : '#fda4af';
+                    ctx.font = 'bold 15px monospace';
+                    ctx.fillText(pt.label, idx === 0 ? pt.x - 95 : pt.x + 12, pt.y - 12);
+                });
+
+                ctx.fillStyle = isAtMin ? '#fbbf24' : '#38bdf8';
+                ctx.font = 'bold 16px "Noto Sans KR"';
+                ctx.fillText('구간 길이 = 1.5', (x1 + x2) / 2 - 58, zeroY + 42);
+                valRange.textContent = `[${cStart.toFixed(2)}, ${cEnd.toFixed(2)}]`;
+                valArea.textContent = areaVal.toFixed(3);
+                valEnds.textContent = `${f(cStart).toFixed(2)} vs ${f(cEnd).toFixed(2)}`;
+            }
+
+            function tick() {
+                if (currentSlide !== 7) return;
+                if (isPlaying) {
+                    const distToMin = Math.abs(currentC - 1.5);
+                    const speed = (distToMin < 0.15 ? 0.003 : 0.01) * 0.49;
+                    currentC += speed * direction;
+                    if (currentC >= 2.5) { currentC = 2.5; direction = -1; }
+                    else if (currentC <= 0.0) { currentC = 0.0; direction = 1; }
+                    slider.value = currentC;
+                }
+                draw();
+            }
+
+            playBtn.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+            });
+
+            slider.addEventListener('input', (e) => {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+                currentC = parseFloat(e.target.value);
+                draw();
+            });
+
+            function jumpTo(targetC) {
+                isPlaying = false;
+                setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+                const startC = currentC;
+                const duration = 450;
+                const startTime = performance.now();
+                function step(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const ease = 1 - Math.pow(1 - progress, 3);
+                    currentC = startC + (targetC - startC) * ease;
+                    slider.value = currentC;
+                    draw();
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            }
+
+            function selectStep(stepNum, targetC) {
+                document.querySelectorAll('.p18-step').forEach((card, idx) => {
+                    card.classList.toggle('step-active', idx === stepNum - 1);
+                });
+                jumpTo(targetC);
+            }
+
+            setPlayButtonUI(isPlaying, playBtn, playText, iconPlay, iconPause, '모션 재생');
+            return { resize, tick, jumpTo, selectStep };
+        })();
+
+        // =========================================================================
+        // 통합 애니메이션 루프 및 초기화
+        // =========================================================================
+        function masterLoop() {
+            P6.tick();
+            P13.tick();
+            P17.tick();
+            P18.tick();
+            requestAnimationFrame(masterLoop);
+        }
+
+        window.addEventListener('resize', () => {
+            if (currentSlide === 3) P13.resize();
+            if (currentSlide === 5) P17.resize();
+            if (currentSlide === 7) P18.resize();
+        });
+
+        function renderAllMath() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        window.onload = function() {
+            renderAllMath();
+            goToSlide(0);
+            masterLoop();
+        };
+    </script>
+</body>
+</html>
